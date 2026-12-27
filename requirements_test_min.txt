@@ -1,3 +1,5 @@
 # The oldest Home Assistant this integration supports (hacs.json: 2026.10.0)
 # 0.13.371 is the newest test plugin that still pins homeassistant==2026.10.0
 pytest-homeassistant-custom-component==0.13.371
+# habluetooth 10.x renamed recover_adapter (the test plugin still patches it); 9.x has it
+habluetooth==9.0.0
