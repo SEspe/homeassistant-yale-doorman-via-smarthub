@@ -3,6 +3,17 @@
 All notable changes are documented here. Based on [jockesyk/homeassistant-yale-doorman-via-smarthub](https://github.com/jockesyk/homeassistant-yale-doorman-via-smarthub)
 by Joakim Syk (version 0.0.8); entries below are the changes made since.
 
+## 0.0.24
+### Changed
+- The minimum Home Assistant version in `hacs.json` is now 2026.10.0 (was 2024.12.0), so HACS
+  no longer offers this version to older Home Assistant installs.
+
+### Tests
+- The oldest-supported test job now runs Home Assistant 2026.10.0 on Python 3.14 (the test
+  plugin for that version needs Python 3.14).
+- Both test jobs pin `habluetooth` to 9.x, because 10.x renamed a function the test plugin
+  patches.
+
 ## 0.0.23
 ### Removed
 - The deprecated `CONN_CLASS_CLOUD_POLL` constant, which Home Assistant warned about in the
