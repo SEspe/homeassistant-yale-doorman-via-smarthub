@@ -16,7 +16,7 @@ jobs:
             python-version: "3.14"
             requirements: "requirements_test.txt"
           - name: "Oldest supported Home Assistant"
-            python-version: "3.13"
+            python-version: "3.14"
             requirements: "requirements_test_min.txt"
     steps:
       - uses: "actions/checkout@v7"
