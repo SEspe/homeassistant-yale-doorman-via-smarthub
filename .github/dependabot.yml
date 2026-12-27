@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # Test harness pins in requirements_test.txt and requirements_test_min.txt.
+  # Each update opens a PR that runs the full CI matrix; merge only when green.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+    ignore:
+      # The oldest-HA job pins the plugin that matches hacs.json's minimum HA
+      # (2026.10.0). A newer plugin would test a different HA, so bump by hand.
+      - dependency-name: "pytest-homeassistant-custom-component"
+      # habluetooth 10.x renamed recover_adapter, which the test plugin patches.
+      - dependency-name: "habluetooth"
+        versions: [">=10.0.0"]
+
+  # GitHub Actions versions used in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
